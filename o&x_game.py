@@ -1,4 +1,5 @@
 import tkinter as tk
+from tkinter import ttk
 from PIL import ImageTk, Image 
 
 #=================help function to draw============================
@@ -66,6 +67,15 @@ rounded_rect_row0_colum2 = create_rounded_rect(cava, 292, 110, 419, 250, radius=
 rounded_rect_row1_colum2 = create_rounded_rect(cava, 292, 260, 419, 400, radius=35, fill="white", width=2)
 rounded_rect_row2_colum2 = create_rounded_rect(cava, 292, 410, 419, 550, radius=35, fill="white", width=2)
 
+#******************************** labals **********************
+
+#================================ turn's labal =====================
+turn_laba = tk.Label(cava, text="Player X's turn", font=("Arial",12,"bold"), relief="flat",
+                    background="#50BA04",padx=4, foreground="#FEFEFE")
+                    #    , highlightthickness="#000000")
+labaOfTurn_id = cava.create_window(90, 50, window = turn_laba)
+
+#================================ turn's labal =====================
 
 cava.pack()
 
