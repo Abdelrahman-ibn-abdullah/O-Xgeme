@@ -72,11 +72,23 @@ rounded_rect_row2_colum2 = create_rounded_rect(cava, 292, 410, 419, 550, radius=
 #================================ turn's labal =====================
 turn_laba = tk.Label(cava, text="Player X's turn", font=("Arial",12,"bold"), relief="flat",
                     background="#50BA04",padx=4, foreground="#FEFEFE")
-                    #    , highlightthickness="#000000")
 labaOfTurn_id = cava.create_window(90, 50, window = turn_laba)
 
-#================================ turn's labal =====================
+#================================  scores labals =====================
+#================================  scores labals =====================
+xScore_Laba = tk.Label(cava, text="X 2",font=("Arial",14,"bold"), relief="groove",
+                    background="#50BA04",padx=4, foreground=
+                    "#060695")
+xScore_Laba_id = cava.create_window(250, 50, window = xScore_Laba)
 
+oScore_Laba = tk.Label(cava, text="O 2",font=("Arial",14,"bold"), relief="groove",
+                    background="#50BA04",padx=4, foreground=
+                    "#060695")
+
+oScore_Laba_id = cava.create_window(350, 50, window = oScore_Laba)
+
+#================================ buttons =====================
+newGameButton = tk.Button()
 cava.pack()
 
 
