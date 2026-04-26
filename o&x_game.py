@@ -84,20 +84,17 @@ fram_labals_id = cava.create_window(220, 60, window=fram_labals)
 turn_laba = tk.Label(fram_labals, text="Player X's turn", font=("Arial",12,"bold"), relief="flat",
                     background="#161616",padx=4, foreground="#FEFEFE")
 turn_laba.place(x=10, y=8)
-# labaOfTurn_id = cava.create_window(90, 50, window = turn_laba)
 
 #================================  scores labals =====================
 xScore_Laba = tk.Label(fram_labals, text="X 2",font=("Arial",14,"bold"), relief="groove",
                     background="#A60808",padx=4, foreground=
                     "#221203")
 xScore_Laba.place(x= 200, y=8)
-# xScore_Laba_id = cava.create_window(250, 50, window = xScore_Laba)
 
 oScore_Laba = tk.Label(fram_labals, text="O 2",font=("Arial",14,"bold"), relief="groove",
                     background="#C8C818",padx=4, foreground=
                     "#060695")
 oScore_Laba.place(x=300, y=8)
-# oScore_Laba_id = cava.create_window(350, 50, window = oScore_Laba)
 
 #================================  buttons =====================
 
