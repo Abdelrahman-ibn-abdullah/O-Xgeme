@@ -27,13 +27,20 @@ def create_rounded_rect(canvas, x1, y1, x2, y2, radius=25, **kwargs):
 root = tk.Tk()
 root.title("O&X game")
 root.geometry("450x640+500+100")
+root.attributes("-transparentcolor","#244C2E")
 
 #======================= images that used in the game ======================
 pic_logo = Image.open(r"C:\my life1\python\challenges\X&O game\imags\ui and ux\log for the game.jpg")
 back_ground_pic = Image.open(r"C:\my life1\python\challenges\X&O game\imags\ui and ux\another_background2_withoutediting.jpg")
+newgame_pic = Image.open(r"C:\my life1\python\challenges\X&O game\imags\ui and ux\new_game_button2.jpg")
+rest_pic = Image.open(r"C:\my life1\python\challenges\X&O game\imags\ui and ux\exit_button.jpg")
 
 #======================= editing the images and add it to fite in tk() ======================
 res = back_ground_pic.resize((450,640))
+res_newgameButton = newgame_pic.resize((165, 115))#165,115
+res_reset = rest_pic.resize((70, 30))
+newGame_button_pic = ImageTk.PhotoImage(res_newgameButton)
+reset_button_pic = ImageTk.PhotoImage(res_reset)
 pic_background = ImageTk.PhotoImage(res)
 icon =  ImageTk.PhotoImage(pic_logo)
 root.iconphoto(True, icon)
@@ -67,28 +74,41 @@ rounded_rect_row0_colum2 = create_rounded_rect(cava, 292, 110, 419, 250, radius=
 rounded_rect_row1_colum2 = create_rounded_rect(cava, 292, 260, 419, 400, radius=35, fill="white", width=2)
 rounded_rect_row2_colum2 = create_rounded_rect(cava, 292, 410, 419, 550, radius=35, fill="white", width=2)
 
+#================================ frame for labals =====================
+fram_labals = tk.Frame(cava, width=400, height=40, relief="flat", border=0, background="#244C2E")
+fram_labals_id = cava.create_window(220, 60, window=fram_labals)
+
 #******************************** labals **********************
 
 #================================ turn's labal =====================
-turn_laba = tk.Label(cava, text="Player X's turn", font=("Arial",12,"bold"), relief="flat",
-                    background="#50BA04",padx=4, foreground="#FEFEFE")
-labaOfTurn_id = cava.create_window(90, 50, window = turn_laba)
+turn_laba = tk.Label(fram_labals, text="Player X's turn", font=("Arial",12,"bold"), relief="flat",
+                    background="#161616",padx=4, foreground="#FEFEFE")
+turn_laba.place(x=10, y=8)
+# labaOfTurn_id = cava.create_window(90, 50, window = turn_laba)
 
 #================================  scores labals =====================
-#================================  scores labals =====================
-xScore_Laba = tk.Label(cava, text="X 2",font=("Arial",14,"bold"), relief="groove",
-                    background="#50BA04",padx=4, foreground=
+xScore_Laba = tk.Label(fram_labals, text="X 2",font=("Arial",14,"bold"), relief="groove",
+                    background="#A60808",padx=4, foreground=
+                    "#221203")
+xScore_Laba.place(x= 200, y=8)
+# xScore_Laba_id = cava.create_window(250, 50, window = xScore_Laba)
+
+oScore_Laba = tk.Label(fram_labals, text="O 2",font=("Arial",14,"bold"), relief="groove",
+                    background="#C8C818",padx=4, foreground=
                     "#060695")
-xScore_Laba_id = cava.create_window(250, 50, window = xScore_Laba)
+oScore_Laba.place(x=300, y=8)
+# oScore_Laba_id = cava.create_window(350, 50, window = oScore_Laba)
 
-oScore_Laba = tk.Label(cava, text="O 2",font=("Arial",14,"bold"), relief="groove",
-                    background="#50BA04",padx=4, foreground=
-                    "#060695")
+#================================  buttons =====================
 
-oScore_Laba_id = cava.create_window(350, 50, window = oScore_Laba)
+#================================  new game button =====================
+newGame_button = tk.Button(cava, image=newGame_button_pic, width=157, height=25,border=0)
+newGame_button_id = cava.create_window(110, 590, window = newGame_button)
 
-#================================ buttons =====================
-newGameButton = tk.Button()
+#================================  reset game button =====================
+rest_button = tk.Button(cava, image=reset_button_pic, width=70, height=30,border=0)
+rest_button_id = cava.create_window(350, 590, window = rest_button)
+
 cava.pack()
 
 
