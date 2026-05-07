@@ -31,7 +31,7 @@ root.attributes("-transparentcolor","#244C2E")
 
 #======================= images that used in the game ======================
 pic_logo = Image.open(r"C:\my life1\python\challenges\X&O game\imags\ui and ux\log for the game.jpg")
-back_ground_pic = Image.open(r"C:\my life1\python\challenges\X&O game\imags\ui and ux\another_background2_withoutediting.jpg")
+back_ground_pic = Image.open(r"C:\my life1\python\challenges\X&O game\imags\ui and ux\another_background3.jpg")
 newgame_pic = Image.open(r"C:\my life1\python\challenges\X&O game\imags\ui and ux\new_game_button2.jpg")
 rest_pic = Image.open(r"C:\my life1\python\challenges\X&O game\imags\ui and ux\exit_button.jpg")
 
@@ -52,12 +52,12 @@ cava = tk.Canvas(root, width=450, height=640, bg="#603A3A")
 background_id = cava.create_image(225, 320,image = pic_background)
 
 #====================== the lines in the X axi==========================
-line1XId = cava.create_line(20, 255, 421, 255, width=10, capstyle="round", fill="#025109")
-line2XId = cava.create_line(20, 405, 421, 405, width=10, capstyle="round", fill="#025109")
+line1XId = cava.create_line(20, 255, 421, 255, width=10, capstyle="round", fill="#030341")
+line2XId = cava.create_line(20, 405, 421, 405, width=10, capstyle="round", fill="#030341")
 
 #====================== the lines in the Y axi==========================
-line1YId = cava.create_line(150, 113, 150, 554, width=9, capstyle="round", fill="#025109")
-line1YId = cava.create_line(287, 113, 287, 554, width=9, capstyle="round", fill="#025109")
+line1YId = cava.create_line(150, 113, 150, 554, width=9, capstyle="round", fill="#030341")
+line1YId = cava.create_line(287, 113, 287, 554, width=9, capstyle="round", fill="#030341")
 
 #====================== the rectancle in the colum 0 ==========================
 rounded_rect_row0_colum0 = create_rounded_rect(cava, 20, 110, 147, 250, radius=35, fill="white", width=2)
@@ -120,6 +120,7 @@ def location(canvas_tringel):
     y2 = coordinates[15] + 35
     return x1, y1, x2, y2
 
+#================== function for draw x animation =======================
 def draw_X(canvas_tringel):
     x1, y1, x2, y2 = location(canvas_tringel)  
     x1 += 10
@@ -141,6 +142,7 @@ def draw_X(canvas_tringel):
         cava.coords(line_two, x1 , y2 , x, yI)
         root.after(30, animation, step + 5)
     animation()
+#=================== bind click on rectangile by drawing ======================
 cava.tag_bind(rounded_rect_row0_colum0,"<Button-1>",lambda e : draw_X(rounded_rect_row0_colum0) )
 
 
