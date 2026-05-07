@@ -142,8 +142,28 @@ def draw_X(canvas_tringel):
         cava.coords(line_two, x1 , y2 , x, yI)
         root.after(30, animation, step + 5)
     animation()
+#================== function for draw x animation =======================
+def draw_O(canvas_tringel):
+    x1, y1, x2, y2 = location(canvas_tringel)
+    x1 += 10
+    y1 += 10
+    circle = cava.create_oval(x1, y1, x1, y2, outline="red", width=6)
+
+    def animation(steps = 0):
+        Ox = x1 + steps
+        Oy = y1 + steps
+        if (Ox > x2 - 10 or Oy > y2 - 10):
+            return
+        cava.coords(circle, x1, y1, Ox, Oy)
+
+        root.after(30, animation,steps + 5)
+    animation()
+
+
+
 #=================== bind click on rectangile by drawing ======================
 cava.tag_bind(rounded_rect_row0_colum0,"<Button-1>",lambda e : draw_X(rounded_rect_row0_colum0) )
+cava.tag_bind(rounded_rect_row0_colum1,"<Button-1>",lambda e : draw_O(rounded_rect_row0_colum1) )
 
 
 
