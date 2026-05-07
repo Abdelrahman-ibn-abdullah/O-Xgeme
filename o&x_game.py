@@ -64,7 +64,7 @@ rounded_rect_row0_colum0 = create_rounded_rect(cava, 20, 110, 147, 250, radius=3
 rounded_rect_row2_colum0 = create_rounded_rect(cava, 20, 260, 147, 400, radius=35, fill="white", width=2)
 rounded_rect_row3_colum0 = create_rounded_rect(cava, 20, 410, 147, 550, radius=35, fill="white", width=2)
 
-#====================== the rectancle in the colum 1 ==========================
+#====================== the rectancle in the colum 1 ==========================a
 rounded_rect_row0_colum1 = create_rounded_rect(cava, 155, 110, 284, 250, radius=35, fill="white", width=2)
 rounded_rect_row1_colum1 = create_rounded_rect(cava, 155, 260, 284, 400, radius=35, fill="white", width=2)
 rounded_rect_row2_colum1 = create_rounded_rect(cava, 155, 410, 284, 550, radius=35, fill="white", width=2)
@@ -103,10 +103,48 @@ newGame_button = tk.Button(cava, image=newGame_button_pic, width=157, height=25,
 newGame_button_id = cava.create_window(110, 590, window = newGame_button)
 
 #================================  reset game button =====================
-rest_button = tk.Button(cava, image=reset_button_pic, width=70, height=30,border=0)
+rest_button = tk.Button(cava, image=reset_button_pic, width=70, height=30,border=0, command=lambda :root.quit())
 rest_button_id = cava.create_window(350, 590, window = rest_button)
 
 cava.pack()
+
+#==================animation create============================
+
+#================== function for get the location of the tringle =======================
+def location(canvas_tringel):
+    coordinates = cava.coords(canvas_tringel)
+
+    x1 = coordinates[0] - 35
+    y1 = coordinates[1]
+    x2 = coordinates[4] + 35
+    y2 = coordinates[15] + 35
+    return x1, y1, x2, y2
+
+def draw_X(canvas_tringel):
+    x1, y1, x2, y2 = location(canvas_tringel)  
+    x1 += 10
+    y1 += 10 
+    y2 -=25
+                       # 20      110           147     250
+    line_one = cava.create_line( x1, y1, x1, y1, fill="blue", width=6)
+    line_two = cava.create_line( x1, y2, x1, y2, fill="blue", width=6)
+    def animation(step = 0):
+        x = x1 + step
+        y = y1 + step 
+        
+        yI = y2 - step
+        if(x >= x2 - 10 or y >= y2):
+            return
+        if( yI <= y1):
+            return
+        cava.coords(line_one, x1, y1, x, y)
+        cava.coords(line_two, x1 , y2 , x, yI)
+        root.after(30, animation, step + 5)
+    animation()
+cava.tag_bind(rounded_rect_row0_colum0,"<Button-1>",lambda e : draw_X(rounded_rect_row0_colum0) )
+
+
+
 
 
 root.mainloop()
