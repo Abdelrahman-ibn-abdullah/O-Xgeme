@@ -159,19 +159,32 @@ def draw_O(canvas_tringel):
         root.after(30, animation,steps + 5)
     animation()
 
-flage = False
 
+flage = False
+item_used = []
 #=================== function for select o or x to draw and which rect to draw in=========================
 def click_enable():
-    
+    global flage
+    global item_used
     item = cava.find_withtag("current")[0]
+    if(item in item_used):
+        return
+    item_used.append(item)
+    print(item_used)
+    turn()
     if(flage):
         draw_O(item)
     else:
         draw_X(item)
-#=================== bind click on rectangile by drawing ======================
+#===============function to determend which turen ======================
+def turn():
+    global flage
+    if (flage):
+        flage = False
+    else:
+        flage = True
+#=================== bind the clike with current shape ======================
 cava.tag_bind("shape","<Button-1>",lambda e : click_enable() )
-# cava.tag_bind(rounded_rect_row0_colum1,"<Button-1>",lambda e : draw_O(rounded_rect_row0_colum1) )
 
 
 
