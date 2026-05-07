@@ -60,19 +60,19 @@ line1YId = cava.create_line(150, 113, 150, 554, width=9, capstyle="round", fill=
 line1YId = cava.create_line(287, 113, 287, 554, width=9, capstyle="round", fill="#030341")
 
 #====================== the rectancle in the colum 0 ==========================
-rounded_rect_row0_colum0 = create_rounded_rect(cava, 20, 110, 147, 250, radius=35, fill="white", width=2)
-rounded_rect_row2_colum0 = create_rounded_rect(cava, 20, 260, 147, 400, radius=35, fill="white", width=2)
-rounded_rect_row3_colum0 = create_rounded_rect(cava, 20, 410, 147, 550, radius=35, fill="white", width=2)
+rounded_rect_row0_colum0 = create_rounded_rect(cava, 20, 110, 147, 250, radius=35, fill="white", width=2, tags="shape")
+rounded_rect_row2_colum0 = create_rounded_rect(cava, 20, 260, 147, 400, radius=35, fill="white", width=2, tags="shape")
+rounded_rect_row3_colum0 = create_rounded_rect(cava, 20, 410, 147, 550, radius=35, fill="white", width=2, tags="shape")
 
 #====================== the rectancle in the colum 1 ==========================a
-rounded_rect_row0_colum1 = create_rounded_rect(cava, 155, 110, 284, 250, radius=35, fill="white", width=2)
-rounded_rect_row1_colum1 = create_rounded_rect(cava, 155, 260, 284, 400, radius=35, fill="white", width=2)
-rounded_rect_row2_colum1 = create_rounded_rect(cava, 155, 410, 284, 550, radius=35, fill="white", width=2)
+rounded_rect_row0_colum1 = create_rounded_rect(cava, 155, 110, 284, 250, radius=35, fill="white", width=2, tags="shape")
+rounded_rect_row1_colum1 = create_rounded_rect(cava, 155, 260, 284, 400, radius=35, fill="white", width=2, tags="shape")
+rounded_rect_row2_colum1 = create_rounded_rect(cava, 155, 410, 284, 550, radius=35, fill="white", width=2, tags="shape")
 
 #====================== the rectancle in the colum 2 ==========================
-rounded_rect_row0_colum2 = create_rounded_rect(cava, 292, 110, 419, 250, radius=35, fill="white", width=2)
-rounded_rect_row1_colum2 = create_rounded_rect(cava, 292, 260, 419, 400, radius=35, fill="white", width=2)
-rounded_rect_row2_colum2 = create_rounded_rect(cava, 292, 410, 419, 550, radius=35, fill="white", width=2)
+rounded_rect_row0_colum2 = create_rounded_rect(cava, 292, 110, 419, 250, radius=35, fill="white", width=2, tags="shape")
+rounded_rect_row1_colum2 = create_rounded_rect(cava, 292, 260, 419, 400, radius=35, fill="white", width=2, tags="shape")
+rounded_rect_row2_colum2 = create_rounded_rect(cava, 292, 410, 419, 550, radius=35, fill="white", width=2, tags="shape")
 
 #================================ frame for labals =====================
 fram_labals = tk.Frame(cava, width=400, height=40, relief="flat", border=0, background="#244C2E")
@@ -159,11 +159,20 @@ def draw_O(canvas_tringel):
         root.after(30, animation,steps + 5)
     animation()
 
+flage = False
 
-
+#=================== function for select o or x to draw and which rect to draw in=========================
+def click_enable():
+    
+    item = cava.find_withtag("current")[0]
+    if(flage):
+        draw_O(item)
+    else:
+        draw_X(item)
 #=================== bind click on rectangile by drawing ======================
-cava.tag_bind(rounded_rect_row0_colum0,"<Button-1>",lambda e : draw_X(rounded_rect_row0_colum0) )
-cava.tag_bind(rounded_rect_row0_colum1,"<Button-1>",lambda e : draw_O(rounded_rect_row0_colum1) )
+cava.tag_bind("shape","<Button-1>",lambda e : click_enable() )
+# cava.tag_bind(rounded_rect_row0_colum1,"<Button-1>",lambda e : draw_O(rounded_rect_row0_colum1) )
+
 
 
 
