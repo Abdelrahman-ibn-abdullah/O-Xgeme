@@ -161,21 +161,21 @@ def draw_O(canvas_tringel):
 
 
 flage = False
-item_used = []
+item_flags = {}
 #=================== function for select o or x to draw and which rect to draw in=========================
 def click_enable():
     global flage
-    global item_used
+    global item_flags
     item = cava.find_withtag("current")[0]
-    if(item in item_used):
+    if(item in item_flags.keys()):
         return
-    item_used.append(item)
-    print(item_used)
-    turn()
+    item_flags.update({item:flage})
     if(flage):
         draw_O(item)
     else:
         draw_X(item)
+    turn()
+    check_winer()
 #===============function to determend which turen ======================
 def turn():
     global flage
@@ -186,8 +186,55 @@ def turn():
 #=================== bind the clike with current shape ======================
 cava.tag_bind("shape","<Button-1>",lambda e : click_enable() )
 
+#================= check winer========================
+def check_winer():
+    global item_flags
+    try:
+            if(probilites()[0]):
+                if(probilites()[1]):
+                    Top =tk.Toplevel(root,width=200, height=200)
+                    la = tk.Label(Top, text="congrantilolation , o is the winer", font=("Arial",33))
+                    la.pack()
+                elif (probilites()[2]):
+                    Top =tk.Toplevel(root,width=200, height=200)
+                    la = tk.Label(Top, text="congrantilolation , X is the winer", font=("Arial",33))
+                    la.pack()
+                probilites()
+
+    except Exception as erro :
+        
+        print(f"the error {erro}")
 
 
+def probilites():
+    global item_flags
+    is_occupation = (6 in item_flags.keys() and 7 in item_flags.keys() and 8 in item_flags.keys()
+               or 9 in item_flags.keys() and 10 in item_flags.keys() and 11 in item_flags.keys()
+               or 12 in item_flags.keys() and 13 in item_flags.keys() and 14 in item_flags.keys()
+               or 6 in item_flags.keys() and 9 in item_flags.keys() and 12 in item_flags.keys()
+               or 7 in item_flags.keys() and 10 in item_flags.keys() and 13 in item_flags.keys()
+               or 8 in item_flags.keys() and 11 in item_flags.keys() and 14 in item_flags.keys()
+               or 6 in item_flags.keys() and 10 in item_flags.keys() and 14 in item_flags.keys()
+               or 12 in item_flags.keys() and 10 in item_flags.keys() and 8 in item_flags.keys())
+    is_true = (item_flags.get(6) and item_flags.get(7) and item_flags.get(8)
+                   or item_flags.get(9) and item_flags.get(10) and item_flags.get(11)
+                   or item_flags.get(12) and item_flags.get(13) and item_flags.get(14)
+                   or item_flags.get(6) and item_flags.get(9) and item_flags.get(12)
+                   or item_flags.get(7) and item_flags.get(10) and item_flags.get(13)
+                   or item_flags.get(8) and item_flags.get(11) and item_flags.get(14)
+                   or item_flags.get(6) and item_flags.get(10) and item_flags.get(14)
+                   or item_flags.get(12) and item_flags.get(10) and item_flags.get(8))
+    is_false = (item_flags.get(6) == item_flags.get(7) == item_flags.get(8) == False
+                   or item_flags.get(9) == item_flags.get(10) == item_flags.get(11) == False
+                   or item_flags.get(12) == item_flags.get(13) == item_flags.get(14) == False
+                   or item_flags.get(6) == item_flags.get(9) == item_flags.get(12) == False
+                   or item_flags.get(7) == item_flags.get(10) == item_flags.get(13) == False
+                   or item_flags.get(8) == item_flags.get(11) == item_flags.get(14) == False
+                   or item_flags.get(6) == item_flags.get(10) == item_flags.get(14) == False
+                   or item_flags.get(12) == item_flags.get(10) == item_flags.get(8) == False)
+    print(is_occupation, is_true, is_false)
+    return is_occupation , is_true, is_false
+    
 
 
 
