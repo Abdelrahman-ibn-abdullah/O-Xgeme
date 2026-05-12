@@ -96,18 +96,6 @@ oScore_Laba = tk.Label(fram_labals, text="O 0",font=("Arial",14,"bold"), relief=
                     "#060695")
 oScore_Laba.place(x=300, y=8)
 
-#================================  buttons =====================
-
-#================================  new game button =====================
-newGame_button = tk.Button(cava, image=newGame_button_pic, width=157, height=25,border=0)
-newGame_button_id = cava.create_window(110, 590, window = newGame_button)
-
-#================================  reset game button =====================
-rest_button = tk.Button(cava, image=reset_button_pic, width=70, height=30,border=0, command=lambda :root.quit())
-rest_button_id = cava.create_window(350, 590, window = rest_button)
-
-cava.pack()
-
 #==================animation create============================
 
 #================== function for get the location of the tringle =======================
@@ -127,8 +115,8 @@ def draw_X(canvas_tringel):
     y1 += 10 
     y2 -=25
                        # 20      110           147     250
-    line_one = cava.create_line( x1, y1, x1, y1, fill="blue", width=6)
-    line_two = cava.create_line( x1, y2, x1, y2, fill="blue", width=6)
+    line_one = cava.create_line( x1, y1, x1, y1, fill="blue", width=6, tags="XandO")
+    line_two = cava.create_line( x1, y2, x1, y2, fill="blue", width=6, tags="XandO")
     def animation(step = 0):
         x = x1 + step
         y = y1 + step 
@@ -147,7 +135,7 @@ def draw_O(canvas_tringel):
     x1, y1, x2, y2 = location(canvas_tringel)
     x1 += 10
     y1 += 10
-    circle = cava.create_oval(x1, y1, x1, y2, outline="red", width=6)
+    circle = cava.create_oval(x1, y1, x1, y2, outline="red", width=6, tags="XandO")
 
     def animation(steps = 0):
         Ox = x1 + steps
@@ -250,5 +238,24 @@ def change_turn():
     else:
         turn_laba.config(text="Player O's turn")
 
+# =========================== button to start new game==========
+# ============================= function to clean the nit ==============
+def clean_nit():
+    global item_flags
+    item_flags.clear()
+    cava.delete("XandO")
+
+
+#================================  buttons =====================
+
+#================================  new game button =====================
+newGame_button = tk.Button(cava, image=newGame_button_pic,command=clean_nit, width=157, height=25,border=0)
+newGame_button_id = cava.create_window(110, 590, window = newGame_button)
+
+#================================  exit game button =====================
+rest_button = tk.Button(cava, image=reset_button_pic, width=70, height=30,border=0, command=lambda :root.quit())
+rest_button_id = cava.create_window(350, 590, window = rest_button)
+
+cava.pack()
 
 root.mainloop()
