@@ -86,12 +86,12 @@ turn_laba = tk.Label(fram_labals, text="Player X's turn", font=("Arial",12,"bold
 turn_laba.place(x=10, y=8)
 
 #================================  scores labals =====================
-xScore_Laba = tk.Label(fram_labals, text="X 2",font=("Arial",14,"bold"), relief="groove",
+xScore_Laba = tk.Label(fram_labals, text="X 0",font=("Arial",14,"bold"), relief="groove",
                     background="#A60808",padx=4, foreground=
                     "#221203")
 xScore_Laba.place(x= 200, y=8)
 
-oScore_Laba = tk.Label(fram_labals, text="O 2",font=("Arial",14,"bold"), relief="groove",
+oScore_Laba = tk.Label(fram_labals, text="O 0",font=("Arial",14,"bold"), relief="groove",
                     background="#C8C818",padx=4, foreground=
                     "#060695")
 oScore_Laba.place(x=300, y=8)
@@ -162,6 +162,9 @@ def draw_O(canvas_tringel):
 
 flage = False
 item_flags = {}
+O_score = 0
+X_score = 0
+
 #=================== function for select o or x to draw and which rect to draw in=========================
 def click_enable():
     global flage
@@ -174,6 +177,7 @@ def click_enable():
         draw_O(item)
     else:
         draw_X(item)
+    change_turn()
     turn()
     check_winer()
 #===============function to determend which turen ======================
@@ -188,6 +192,8 @@ cava.tag_bind("shape","<Button-1>",lambda e : click_enable() )
 
 #================= check winer========================
 def check_winer():
+    global O_score
+    global X_score
     global item_flags
     try:
             if(probilites()[0]):
@@ -195,17 +201,20 @@ def check_winer():
                     Top =tk.Toplevel(root,width=200, height=200)
                     la = tk.Label(Top, text="congrantilolation , o is the winer", font=("Arial",33))
                     la.pack()
+                    O_score +=1
+                    oScore_Laba.config(text=f"O {O_score}")
+
                 elif (probilites()[2]):
                     Top =tk.Toplevel(root,width=200, height=200)
                     la = tk.Label(Top, text="congrantilolation , X is the winer", font=("Arial",33))
                     la.pack()
-                probilites()
-
+                    X_score +=1
+                    xScore_Laba.config(text=f"X {X_score}")
     except Exception as erro :
         
         print(f"the error {erro}")
 
-
+#=============================== probilites for winer==========================
 def probilites():
     global item_flags
     is_occupation = (6 in item_flags.keys() and 7 in item_flags.keys() and 8 in item_flags.keys()
@@ -232,10 +241,14 @@ def probilites():
                    or item_flags.get(8) == item_flags.get(11) == item_flags.get(14) == False
                    or item_flags.get(6) == item_flags.get(10) == item_flags.get(14) == False
                    or item_flags.get(12) == item_flags.get(10) == item_flags.get(8) == False)
-    print(is_occupation, is_true, is_false)
     return is_occupation , is_true, is_false
     
-
+#=========================== labal text changes=================
+def change_turn():
+    if(flage):
+        turn_laba.config(text="Player X's turn")
+    else:
+        turn_laba.config(text="Player O's turn")
 
 
 root.mainloop()
