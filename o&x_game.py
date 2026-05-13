@@ -187,17 +187,23 @@ def check_winer():
             if(probilites()[0]):
                 if(probilites()[1]):
                     Top =tk.Toplevel(root,width=200, height=200)
-                    la = tk.Label(Top, text="congrantilolation , o is the winer", font=("Arial",33))
+                    la = tk.Label(Top, text="congratolation , o is the winer", font=("Arial",33))
                     la.pack()
                     O_score +=1
                     oScore_Laba.config(text=f"O {O_score}")
 
                 elif (probilites()[2]):
                     Top =tk.Toplevel(root,width=200, height=200)
-                    la = tk.Label(Top, text="congrantilolation , X is the winer", font=("Arial",33))
+                    la = tk.Label(Top, text="congratolation , X is the winer", font=("Arial",33))
                     la.pack()
                     X_score +=1
                     xScore_Laba.config(text=f"X {X_score}")
+                elif (probilites()[3]):
+                    Top =tk.Toplevel(root,width=200, height=200)
+                    la = tk.Label(Top, text="tie , no winer", font=("Arial",33))
+                    la.pack()
+                    root.after(5000, clean_nit)
+
     except Exception as erro :
         
         print(f"the error {erro}")
@@ -205,6 +211,15 @@ def check_winer():
 #=============================== probilites for winer==========================
 def probilites():
     global item_flags
+    full_occupation = (6 in item_flags.keys() and 7 in item_flags.keys() and 8 in item_flags.keys()
+               and 9 in item_flags.keys() and 10 in item_flags.keys() and 11 in item_flags.keys()
+               and 12 in item_flags.keys() and 13 in item_flags.keys() and 14 in item_flags.keys()
+               and 6 in item_flags.keys() and 9 in item_flags.keys() and 12 in item_flags.keys()
+               and 7 in item_flags.keys() and 10 in item_flags.keys() and 13 in item_flags.keys()
+               and 8 in item_flags.keys() and 11 in item_flags.keys() and 14 in item_flags.keys()
+               and 6 in item_flags.keys() and 10 in item_flags.keys() and 14 in item_flags.keys()
+               and 12 in item_flags.keys() and 10 in item_flags.keys() and 8 in item_flags.keys())
+
     is_occupation = (6 in item_flags.keys() and 7 in item_flags.keys() and 8 in item_flags.keys()
                or 9 in item_flags.keys() and 10 in item_flags.keys() and 11 in item_flags.keys()
                or 12 in item_flags.keys() and 13 in item_flags.keys() and 14 in item_flags.keys()
@@ -229,7 +244,7 @@ def probilites():
                    or item_flags.get(8) == item_flags.get(11) == item_flags.get(14) == False
                    or item_flags.get(6) == item_flags.get(10) == item_flags.get(14) == False
                    or item_flags.get(12) == item_flags.get(10) == item_flags.get(8) == False)
-    return is_occupation , is_true, is_false
+    return is_occupation , is_true, is_false,full_occupation
     
 #=========================== labal text changes=================
 def change_turn():
